@@ -1221,7 +1221,7 @@ static unsigned int nsvg__parseColorRGB(const char* str)
 {
   int r = -1, g = -1, b = -1;
   char s1[32]="", s2[32]="";
-  sscanf(str + 4, "%d%[%%, \t]%d%[%%, \t]%d", &r, s1, &g, s2, &b);
+  sscanf(str + 4, "%d%31[%%, \t]%d%31[%%, \t]%d", &r, s1, &g, s2, &b);
   if (strchr(s1, '%')) {
     return NSVG_RGB((r*255)/100,(g*255)/100,(b*255)/100);
   } else {
